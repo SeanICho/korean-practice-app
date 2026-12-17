@@ -1,0 +1,16 @@
+# Local preview at http://localhost:8081 (localhost counts as a secure context, so recording works).
+# Port 8081 keeps it clear of the Spanish app, which uses 80/443.
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./styles.css:/usr/share/nginx/html/styles.css:ro
+      - ./app.js:/usr/share/nginx/html/app.js:ro
+      - ./lessons.js:/usr/share/nginx/html/lessons.js:ro
+      - ./notes.js:/usr/share/nginx/html/notes.js:ro
+      - ./bible.js:/usr/share/nginx/html/bible.js:ro
+      - ./audio:/usr/share/nginx/html/audio:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro

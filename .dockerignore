@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!index.html
+!styles.css
+!app.js
+!lessons.js
+!notes.js
+!bible.js
+!docker/
+!docker/**
+!audio/
+!audio/**
