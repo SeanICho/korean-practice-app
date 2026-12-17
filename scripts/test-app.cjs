@@ -196,11 +196,12 @@ const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p
     assert.equal(await page.evaluate(() => state.audioVoice), last);
   });
 
-  await step('bible: list shows ready and pending mini-lessons with the study-translation credit', async () => {
+  await step('bible: list shows ready mini-lessons and planned units with the study-translation credit', async () => {
     await page.setViewportSize({width: 1366, height: 900});
     await page.evaluate(() => setView('bible'));
     assert.equal(await page.locator('.bible-card[data-bible-lesson]').count(), await page.evaluate(() => bibleLessons.length));
-    assert(await page.locator('.bible-card.pending').count() > 0, 'pending cards missing');
+    assert.equal(await page.locator('.bible-card.pending').count(), await page.evaluate(() => BIBLE.units.flatMap(u => u.lessons || []).filter(l => !l.ready).length));
+    assert.match(await page.locator('main').innerText(), /coming soon/);
     assert.match(await page.locator('main').innerText(), /own plain modern study translation/);
   });
 

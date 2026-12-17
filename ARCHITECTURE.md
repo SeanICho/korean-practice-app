@@ -175,7 +175,8 @@ render()    → 사이드바 갱신 → #main.innerHTML = render{View}()
           // 기본형 → [영어 뜻, 해요 현재 / 과거 / 미래 / 합니다 / -세요]. 화면 라벨은 app.js FORM_LABELS
   units: [
     { id:'u1', num:1, title, focus, lessons: [
-        { id:'b1_1', num:'1-1', title, refs:'Psalm 23:1-3', link:'https://www.biblegateway.com/…&version=RNKSV', ready:false },
+        { id:'b1_x', num:'1-x', title, refs:'Psalm 23:1-3', link:'https://www.biblegateway.com/…&version=RNKSV', ready:false },
+          // ready:false = 본문 없이 계획만 있는 소단원(카드만 흐리게 표시). 현재 1단원(b1_1–b1_7)은 모두 ready:true
         { id:'b1_5', …, ready:true, goal,
           verses: [{ ref:'Proverbs 3:5', ko:'앱 자체 번역', roman:'…', en:'앱 자체 영어 번역',
                      gloss: [['온','whole, all'], ['신뢰하세요','trust (please)','신뢰하다','polite request -세요'], …] }],
